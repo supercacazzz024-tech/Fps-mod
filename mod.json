@@ -1,0 +1,13 @@
+{
+  "geode": "6.2.0",
+  "gd": { "android": "2.2091" },
+  "id": "miusuario.fps-changer",
+  "name": "FPS Changer",
+  "version": "v1.0.0",
+  "developer": "MiUsuario",
+  "description": "Cambia tus FPS desde el menú principal.",
+  "resources": { "sprites": ["fps-button.png"] },
+  "settings": {
+    "fps": { "type": "int", "name": "FPS", "default": 60, "min": 30, "max": 360 }
+  }
+}
