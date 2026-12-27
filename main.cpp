@@ -9,7 +9,7 @@ static void applyFPS() {
     CCDirector::get()->setAnimationInterval(1.0 / static_cast<double>(fps));
 }
 
-static int const OPTIONS[6] = {30, 60, 90, 120, 144, 240};
+static int const OPTIONS[6] = {30, 35, 40, 45, 50, 60};
 
 class FPSPopup : public Popup {
 protected:
@@ -65,5 +65,22 @@ class $modify(FPSMenuLayer, MenuLayer) {
 
     void onFPS(CCObject*) {
         FPSPopup::create()->show();
+    }
+};
+#include <Geode/modify/CCDirector.hpp>
+#include <chrono>
+#include <thread>
+
+class $modify(CCDirector) {
+    void drawScene() {
+        using clock = std::chrono::steady_clock;
+        static auto next = clock::now();
+        auto fps = Mod::get()->getSettingValue<int64_t>("fps");
+        if (fps < 60) {
+            next += std::chrono::microseconds(1000000 / fps);
+            if (next > clock::now()) std::this_thread::sleep_until(next);
+            else next = clock::now();
+        }
+        CCDirector::drawScene();
     }
 };
